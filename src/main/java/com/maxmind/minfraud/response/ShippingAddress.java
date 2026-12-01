@@ -10,10 +10,10 @@ import com.maxmind.minfraud.JsonSerializable;
  *                                 address.
  * @param distanceToIpLocation     The distance in kilometers from the address to the IP location.
  *                                 This will be null if there is no value in the response.
- * @param isHighRisk               This returns true if the shipping address is an address
- *                                 associated with fraudulent transactions. It returns false when
- *                                 the address is not associated with increased risk. If the address
- *                                 could not be parsed or was not provided, null is returned.
+ * @param isHighRisk               Deprecated. This is true if the shipping address is associated
+ *                                 with fraudulent transactions. The minFraud web service deprecated
+ *                                 this field. This is null when the web service does not return it.
+ *                                 It will be removed in 5.0.0.
  * @param isInIpCountry            This returns true if the address is in the IP country. It is
  *                                 false when the address is not in the IP country. If the address
  *                                 could not be parsed or was not provided or the IP address could
@@ -34,6 +34,7 @@ public record ShippingAddress(
     @JsonProperty("distance_to_ip_location")
     Integer distanceToIpLocation,
 
+    @Deprecated(since = "4.6.0", forRemoval = true)
     @JsonProperty("is_high_risk")
     Boolean isHighRisk,
 

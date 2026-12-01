@@ -11,6 +11,7 @@ public class ShippingAddressTest extends AbstractOutputTest {
     private static final double DELTA = 1e-15;
 
     @Test
+    @SuppressWarnings("removal")
     public void testShippingAddress() throws Exception {
         ShippingAddress address = this.deserialize(
             ShippingAddress.class,
