@@ -1,16 +1,19 @@
 CHANGELOG
 =========
 
-4.5.1
+4.6.0
 ------------------
 
+* Deprecated `isHighRisk()` in `ShippingAddress`. The minFraud web service
+  is removing the `shipping_address.is_high_risk` field from its responses.
+  The method will be removed in 5.0.0.
 * Updated the documentation for the email and phone verification inputs. Set
   `wasVerificationSuccessful` and `phoneWasVerificationSuccessful` to `true`
   if your system considers the email address or phone number verified as of
   the time of the event. Set them to `false` if it is not verified, for
   example if its only verification is pending or failed. If your system does
   not track verification, leave them unset. Set a verification time only when
-  the value is `true`. There are no code changes.
+  the value is `true`. This is a documentation change.
 
 4.5.0 (2026-11-18)
 ------------------
