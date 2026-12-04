@@ -70,6 +70,8 @@ public class WebServiceClientTest {
             responseContent);
         var request = fullTransactionReport();
         client.reportTransaction(request);
+        verifyRequestFor(wireMock, "transactions/report",
+            "full-transaction-report-request");
     }
 
     @Test
