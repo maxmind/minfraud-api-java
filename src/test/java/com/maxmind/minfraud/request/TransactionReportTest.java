@@ -1,6 +1,7 @@
 package com.maxmind.minfraud.request;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.maxmind.minfraud.request.TransactionReport.Builder;
@@ -44,9 +45,6 @@ public class TransactionReportTest {
             "58fa38d8-4b87-458b-a22b-f00eda1aa20d");
         final var transactionId = "abc123";
 
-
-        assertEquals(ip, new TransactionReport.Builder(tag)
-            .ipAddress(ip).build().ipAddress());
         assertEquals(maxmindId, new TransactionReport.Builder(tag)
             .maxmindId(maxmindId).build().maxmindId());
         assertEquals(minfraudId, new TransactionReport.Builder(tag)
@@ -56,14 +54,18 @@ public class TransactionReportTest {
     }
 
     @Test
-    public void testIpAddress() {
+    @SuppressWarnings("removal")
+    public void testIpAddress() throws Exception {
         final var report = new Builder(tag).ipAddress(ip).build();
         assertEquals(ip, report.ipAddress());
+
+        final var expectedJSON = "{ip_address:'1.1.1.1',tag:'not_fraud'}";
+        JSONAssert.assertEquals(expectedJSON, report.toJson(), true);
     }
 
     @Test
     public void testTag() {
-        final var report = new Builder(tag).ipAddress(ip).build();
+        final var report = new Builder(tag).transactionId("foo").build();
         assertEquals(Tag.NOT_FRAUD, report.tag());
     }
 
@@ -71,7 +73,7 @@ public class TransactionReportTest {
     public void testChargebackCode() {
         final var code = "foo";
         final var report =
-            new Builder(tag).ipAddress(ip).chargebackCode(code).build();
+            new Builder(tag).transactionId("foo").chargebackCode(code).build();
         assertEquals(code, report.chargebackCode());
     }
 
@@ -99,6 +101,13 @@ public class TransactionReportTest {
     }
 
     @Test
+    public void testNullMaxmindId() {
+        final var report =
+            new Builder(tag).maxmindId(null).transactionId("foo").build();
+        assertNull(report.maxmindId());
+    }
+
+    @Test
     public void testMinfraudId() {
         final var id = UUID.fromString("58fa38d8-4b87-458b-a22b-f00eda1aa20d");
         final var report = new Builder(tag).minfraudId(id).build();
@@ -108,7 +117,7 @@ public class TransactionReportTest {
     @Test
     public void testNotes() {
         final var notes = "foo";
-        final var report = new Builder(tag).ipAddress(ip).notes(notes).build();
+        final var report = new Builder(tag).transactionId("foo").notes(notes).build();
         assertEquals(notes, report.notes());
     }
 
@@ -121,10 +130,10 @@ public class TransactionReportTest {
 
     @Test
     public void testClearTag() throws Exception {
-        final var report = new Builder(Tag.CLEAR).ipAddress(ip).build();
+        final var report = new Builder(Tag.CLEAR).transactionId("foo").build();
         assertEquals(Tag.CLEAR, report.tag());
 
-        final var expectedJSON = "{ip_address:'1.1.1.1',tag:'clear'}";
+        final var expectedJSON = "{tag:'clear',transaction_id:'foo'}";
         JSONAssert.assertEquals(expectedJSON, report.toJson(), true);
     }
 
@@ -133,7 +142,6 @@ public class TransactionReportTest {
     public void testAllFields() throws Exception {
         final var report = new TransactionReport.Builder(Tag.NOT_FRAUD)
             .chargebackCode("mycode")
-            .ipAddress(InetAddress.getByName("1.1.1.1"))
             .maxmindId("12345678")
             .minfraudId(UUID.fromString("58fa38d8-4b87-458b-a22b-f00eda1aa20d"))
             .notes("notes go here")
@@ -141,7 +149,6 @@ public class TransactionReportTest {
             .build();
 
         final var expectedJSON = "{" +
-            "ip_address:'1.1.1.1'," +
             "tag:'not_fraud'," +
             "chargeback_code:'mycode'," +
             "maxmind_id:'12345678'," +

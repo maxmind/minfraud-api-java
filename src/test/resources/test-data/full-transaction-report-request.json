@@ -1,0 +1,6 @@
+{
+  "tag": "not_fraud",
+  "chargeback_code": "foo",
+  "maxmind_id": "12345678",
+  "minfraud_id": "58fa38d8-4b87-458b-a22b-f00eda1aa20d"
+}
