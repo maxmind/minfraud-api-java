@@ -59,7 +59,11 @@ public final class TransactionReport extends AbstractModel {
          * @param ipAddress The IP address associated with the device used by the customer in the
          *                  transaction.
          * @return The builder object.
+         * @deprecated Use {@link #transactionId(String)}, {@link #minfraudId(UUID)}, or
+         *     {@link #maxmindId(String)} to identify the transaction. An IP address can be shared
+         *     and can change. This method will be removed in 5.0.0.
          */
+        @Deprecated(since = "4.6.0", forRemoval = true)
         public TransactionReport.Builder ipAddress(InetAddress ipAddress) {
             this.ipAddress = ipAddress;
             return this;
@@ -79,8 +83,8 @@ public final class TransactionReport extends AbstractModel {
          * @param maxmindId A unique eight character string identifying a minFraud Standard or
          *                  Premium request. These IDs are returned in the maxmindID field of a
          *                  response for a successful minFraud request. This field is not required
-         *                  if you provide at least one of the transaction's ipAddress, minfraudId,
-         *                  or transactionId. You are encouraged to provide it, if possible.
+         *                  if you provide the transaction's minfraudId or transactionId. You are
+         *                  encouraged to provide it, if possible.
          * @return The builder object.
          */
         public TransactionReport.Builder maxmindId(String maxmindId) {
@@ -96,9 +100,8 @@ public final class TransactionReport extends AbstractModel {
          * @param minfraudId A UUID that identifies a minFraud Score, minFraud Insights, or minFraud
          *                   Factors request. This ID is returned via getId() in the Score, Insights
          *                   or Factors response object. This field is not required if you provide
-         *                   at least one of the transaction's ipAddress, maxmindId, or minfraudId.
-         *                   You are encouraged to provide it if the request was made to one of
-         *                   these services.
+         *                   the transaction's maxmindId or transactionId. You are encouraged to
+         *                   provide it if the request was made to one of these services.
          * @return The builder object.
          */
         public TransactionReport.Builder minfraudId(UUID minfraudId) {
@@ -117,8 +120,8 @@ public final class TransactionReport extends AbstractModel {
 
         /**
          * @param transactionId The transaction ID you originally passed to minFraud. This field is
-         *                      not required if you provide at least one of the transaction's
-         *                      ipAddress, maxmindId, or minfraudId.
+         *                      not required if you provide the transaction's maxmindId or
+         *                      minfraudId.
          * @return The builder object.
          */
         public TransactionReport.Builder transactionId(String transactionId) {
@@ -139,7 +142,7 @@ public final class TransactionReport extends AbstractModel {
             ) {
                 throw new IllegalArgumentException(
                     "You must pass at least one of the following: "
-                        + "ipAddress, minfraudId, maxmindId, transactionId."
+                        + "minfraudId, maxmindId, transactionId."
                 );
             }
 
@@ -149,7 +152,10 @@ public final class TransactionReport extends AbstractModel {
 
     /**
      * @return The IP address used in the transaction.
+     * @deprecated Use {@link #transactionId()}, {@link #minfraudId()}, or {@link #maxmindId()}
+     *     to identify the transaction. This method will be removed in 5.0.0.
      */
+    @Deprecated(since = "4.6.0", forRemoval = true)
     @JsonProperty("ip_address")
     public InetAddress ipAddress() {
         return ipAddress;
