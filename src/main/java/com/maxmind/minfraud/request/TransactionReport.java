@@ -98,8 +98,8 @@ public final class TransactionReport extends AbstractModel {
 
         /**
          * @param minfraudId A UUID that identifies a minFraud Score, minFraud Insights, or minFraud
-         *                   Factors request. This ID is returned via getId() in the Score, Insights
-         *                   or Factors response object. This field is not required if you provide
+         *                   Factors request. This ID is returned via id() in the Score, Insights or
+         *                   Factors response object. This field is not required if you provide
          *                   the transaction's maxmindId or transactionId. You are encouraged to
          *                   provide it if the request was made to one of these services.
          * @return The builder object.
