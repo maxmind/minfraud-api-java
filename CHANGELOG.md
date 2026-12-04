@@ -11,6 +11,9 @@ CHANGELOG
   address is a poor way to identify a transaction, because it can be shared
   and can change. Use `transactionId()`, `minfraudId()`, or `maxmindId()`
   instead. The methods will be removed in 5.0.0.
+* Fixed the Javadoc for `TransactionReport.Builder.build()`. It throws
+  `IllegalArgumentException`, not `IllegalStateException`, if no
+  identifier is set.
 * Updated the documentation for the email and phone verification inputs. Set
   `wasVerificationSuccessful` and `phoneWasVerificationSuccessful` to `true`
   if your system considers the email address or phone number verified as of

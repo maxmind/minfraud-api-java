@@ -132,7 +132,7 @@ public final class TransactionReport extends AbstractModel {
         /**
          * @return An instance of {@code TransactionReport} created from the fields set on this
          *     builder.
-         * @throws IllegalStateException if none of the required fields are set.
+         * @throws IllegalArgumentException if none of the required fields are set.
          */
         public TransactionReport build() {
             if (this.ipAddress == null
