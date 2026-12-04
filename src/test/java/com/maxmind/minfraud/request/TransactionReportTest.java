@@ -1,6 +1,7 @@
 package com.maxmind.minfraud.request;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.maxmind.minfraud.request.TransactionReport.Builder;
@@ -97,6 +98,13 @@ public class TransactionReportTest {
         final var id = "12345678";
         final var report = new Builder(tag).maxmindId(id).build();
         assertEquals(id, report.maxmindId());
+    }
+
+    @Test
+    public void testNullMaxmindId() {
+        final var report =
+            new Builder(tag).maxmindId(null).transactionId("foo").build();
+        assertNull(report.maxmindId());
     }
 
     @Test

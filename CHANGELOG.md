@@ -14,6 +14,8 @@ CHANGELOG
 * Fixed the Javadoc for `TransactionReport.Builder.build()`. It throws
   `IllegalArgumentException`, not `IllegalStateException`, if no
   identifier is set.
+* `TransactionReport.Builder.maxmindId()` now accepts `null`. Previously,
+  it threw a `NullPointerException`.
 * Updated the documentation for the email and phone verification inputs. Set
   `wasVerificationSuccessful` and `phoneWasVerificationSuccessful` to `true`
   if your system considers the email address or phone number verified as of
