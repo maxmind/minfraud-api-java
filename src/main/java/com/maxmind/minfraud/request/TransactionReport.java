@@ -137,7 +137,7 @@ public final class TransactionReport extends AbstractModel {
         public TransactionReport build() {
             if (this.ipAddress == null
                 && this.minfraudId == null
-                && (this.maxmindId == null || this.maxmindId.isEmpty())
+                && this.maxmindId == null
                 && (this.transactionId == null || this.transactionId.isEmpty())
             ) {
                 throw new IllegalArgumentException(
