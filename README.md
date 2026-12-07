@@ -100,7 +100,7 @@ To report a transaction:
 
 ```java
 TransactionReport transaction = new TransactionReport.Builder(Tag.NOT_FRAUD)
-    .ipAddress(InetAddress.getByName("1.1.1.1"))
+    .minfraudId(score.id())
     .build();
 client.reportTransaction(transaction);
 ```
@@ -303,8 +303,8 @@ MaxMind encourages the use of this API, as data received through this channel
 is continually used to improve the accuracy of our fraud detection algorithms.
 
 To use the Report Transactions API, create a new `TransactionReport` object. A
-valid tag and at least one of the following are required: IP address, MaxMind
-ID, minFraud ID, or transaction ID. Additional parameters may also be set, as
+valid tag and at least one of the following are required: MaxMind ID, minFraud
+ID, or transaction ID. Additional parameters may also be set, as
 documented below.
 
 If the report is successful, nothing is returned. If the report fails, an
@@ -314,7 +314,6 @@ See the API documentation for more details.
 
 ```java
 TransactionReport transaction = new TransactionReport.Builder(Tag.NOT_FRAUD)
-    .ipAddress(InetAddress.getByName("1.1.1.1"))
     .chargebackCode("mycode")
     .maxmindId("12345678")
     .minfraudId(UUID.fromString("58fa38d8-4b87-458b-a22b-f00eda1aa20d"))
