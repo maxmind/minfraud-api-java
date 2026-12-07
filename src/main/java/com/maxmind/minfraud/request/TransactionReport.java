@@ -88,7 +88,7 @@ public final class TransactionReport extends AbstractModel {
          * @return The builder object.
          */
         public TransactionReport.Builder maxmindId(String maxmindId) {
-            if (maxmindId != null && maxmindId.length() != 8) {
+            if (maxmindId.length() != 8) {
                 throw new IllegalArgumentException(
                     "maxmindId must be exactly 8 characters in length");
             }
